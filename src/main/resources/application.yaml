@@ -1,3 +1,20 @@
-spring:
+spring: # Root of the Spring Boot settings
   application:
     name: finance-care-api
+
+  datasource: # How the application connects to the database
+    url: jdbc:h2:file:./data/financedb # JDBC address: H2 saved in files under ./data, database "financedb"
+    username: sa # Database user ("sa" is H2's usual default, short for "system administrator")
+    password: "" # Empty password, acceptable only for local development
+
+  jpa: # Settings for JPA, the persistence layer
+    hibernate: # Settings for Hibernate, the JPA implementation
+      ddl-auto: update # Creates and updates tables from your entities on startup; use "validate" with Flyway
+
+  h2: # Settings specific to H2
+    console: # Web page to browse the database and run SQL
+      enabled: true # Turns the console on, at /h2-console (local development only)
+
+  docker: # Docker integration settings
+    compose: # Docker Compose support
+      enabled: false # Don't call Docker when the application starts
