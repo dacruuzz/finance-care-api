@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - main
+      - develop
+  push:
+    branches:
+      - main
+      - develop
+
+# Concurrency control: cancels old runs when a new push arrives on the same PR,
+# saving CI minutes. The "group" identifies which runs compete with each other
+# (same workflow + same branch/PR), and "cancel-in-progress" cancels the previous
+# run that was still in progress when the new one arrives.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Build & Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java 25
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: 25
+          cache: maven
+
+      # Build: now using "compile" instead of "install", since "install" packages
+      # and installs the artifact into the local Maven repository (~/.m2), which
+      # isn't necessary here. CI only needs to verify that the code compiles and
+      # the tests pass.
+      - name: Build
+        run: mvn -B compile
+        # -B = "batch mode": disables Maven's interactive output, making the logs
+        # cleaner and more readable in the Actions tab.
+
+      - name: Run Tests
+        run: mvn -B test
+
+      # Publish test report: turns the JUnit results into a visual summary
+      # directly in the PR's "Checks" tab (which tests passed/failed), without
+      # having to open the raw Maven logs.
+      - name: Publish test report
+        uses: dorny/test-reporter@v1
+        if: always()
+        with:
+          name: JUnit Tests
+          path: target/surefire-reports/*.xml
+          reporter: java-junit
