@@ -7,10 +7,12 @@ import br.com.financecare.api.application.transaction.ports.out.FindTransactionP
 import br.com.financecare.api.domain.exceptions.NotFoundException;
 import br.com.financecare.api.domain.models.Transaction;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.UUID;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class FindTransactionUseCase implements FindTransactionPortIn {
@@ -20,9 +22,12 @@ public class FindTransactionUseCase implements FindTransactionPortIn {
 
     @Override
     public TransactionResponseDTO findByUuid(UUID uuid) {
+        log.info("Searching transaction | uuid: {}", uuid);
+
         Transaction transaction = findTransactionPortOut.findByUuid(uuid)
                 .orElseThrow(() -> new NotFoundException("Transaction not found"));
 
+        log.info("Transaction found | uuid: {}", uuid);
         return mapper.toDto(transaction);
     }
 }
