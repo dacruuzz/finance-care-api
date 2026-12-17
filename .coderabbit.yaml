@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+
+reviews:
+  profile: chill # Fewer, more relevant comments
+  request_changes_workflow: false # Comments only, never blocks the PR
+
+  path_instructions:
+    - path: "src/main/java/**/domain/**"
+      instructions: |
+        Domain layer of a hexagonal architecture.
+        - Must not depend on Spring, JPA, opencsv, MapStruct or any web/persistence type.
+        - Business rules live here (categorization, validations).
+        - Use BigDecimal for money, never double or float.
+        Example of a violation: a domain class importing org.springframework.* or jakarta.persistence.*.
+
+    - path: "src/main/java/**/ports/**"
+      instructions: |
+        Ports are interfaces only.
+        - ports/in: what the application offers (e.g. FindTransactionPortIn).
+        - ports/out: what the application needs (e.g. SaveTransactionPortOut).
+        - Port signatures must not expose framework types such as MultipartFile,
+          CSVRecord, ResponseEntity or JPA entities. Use InputStream, domain objects or records.
+
+    - path: "src/main/java/**/usecases/**"
+      instructions: |
+        Use cases orchestrate the business flow through ports.
+        - They depend only on ports and domain objects, never on adapters, controllers
+          or JpaRepository directly.
+        - Every use case must have unit tests (JUnit 5 + Mockito, no Spring context),
+          covering the success path, not-found and invalid-input cases.
+        - Flag any new or changed use case that has no matching test in src/test.
+
+    - path: "src/main/java/**/adapters/in/**"
+      instructions: |
+        Inbound adapters (controllers).
+        - Only translate HTTP to a port in call and back. No business rules here.
+        - Call the port in, never an adapter or a repository.
+        - Use @PathVariable for values in the path and @RequestParam for query parameters.
+        - Return responses through ApiResponseBuilder and do not expose JPA entities.
+
+    - path: "src/main/java/**/adapters/out/**"
+      instructions: |
+        Outbound adapters (persistence, CSV parsing, external APIs).
+        - They implement ports out and may use Spring Data, opencsv and MapStruct.
+        - If an adapter contains business rules (filtering, calculations, deduplication),
+          it must have unit tests. Pure mapping or plain save/find calls need no unit test.
+        - Do not log sensitive financial data such as descriptions, amounts or balances.
+
+    - path: "src/test/java/**"
+      instructions: |
+        Tests should be readable and independent.
+        - Use the Arrange / Act / Assert structure and descriptive test names.
+        - Unit tests must not start the Spring context. Mock ports with Mockito.
+        - Use fake data only, never real bank statements.
+
+  path_filters:
+    - "!**/target/**"
+    - "!data/**"
+    - "!**/*.csv"
