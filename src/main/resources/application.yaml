@@ -18,3 +18,10 @@ spring: # Root of the Spring Boot settings
   docker: # Docker integration settings
     compose: # Docker Compose support
       enabled: false # Don't call Docker when the application starts
+
+logging:
+  level:
+    root: INFO # Default for everything
+    br.com.financecare: DEBUG # More detail from your code
+    org.springframework.web: DEBUG # Requests and exception handling
+    org.hibernate.SQL: DEBUG # SQL statements
