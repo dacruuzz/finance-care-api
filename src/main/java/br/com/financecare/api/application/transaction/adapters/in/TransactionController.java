@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.util.Collections;
 import java.util.UUID;
 
 @Slf4j
@@ -45,5 +46,15 @@ public class TransactionController {
 
         log.info("Transaction retrieved | uuid: {}", uuid);
         return apiResponseBuilder.buildSuccess(response);
+    }
+
+    @GetMapping()
+    public ResponseEntity<?> findAll() {
+        log.info("Starting find all transactions");
+
+        var response = findTransactionPortIn.findAll();
+
+        log.info("Transaction list retrieved");
+        return apiResponseBuilder.buildList(response);
     }
 }

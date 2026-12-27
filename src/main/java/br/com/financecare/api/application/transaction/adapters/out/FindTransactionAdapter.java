@@ -6,6 +6,7 @@ import br.com.financecare.api.domain.models.Transaction;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -18,5 +19,10 @@ public class FindTransactionAdapter implements FindTransactionPortOut {
     @Override
     public Optional<Transaction> findByUuid(UUID uuid) {
         return repository.findById(uuid);
+    }
+
+    @Override
+    public List<Transaction> findAll() {
+        return repository.findAll();
     }
 }

@@ -36,7 +36,7 @@ public class ApiResponseBuilder {
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 
-    public ResponseEntity<?> buildList(List<Object> data) {
+    public ResponseEntity<?> buildList(Object data) {
         Map<String, Object> response = new LinkedHashMap<>();
 
         response.put("message", "Records retrieved successfully");

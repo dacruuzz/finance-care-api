@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.UUID;
 
 @Slf4j
@@ -29,5 +30,17 @@ public class FindTransactionUseCase implements FindTransactionPortIn {
 
         log.info("Transaction found | uuid: {}", uuid);
         return mapper.toDto(transaction);
+    }
+
+    @Override
+    public List<TransactionResponseDTO> findAll() {
+        log.info("Searching all transactions");
+
+        List<Transaction> transactionList = findTransactionPortOut.findAll();
+
+        log.info("Transaction list found. Elements found: {}", transactionList.size());
+        return transactionList.stream()
+                .map(mapper::toDto)
+                .toList();
     }
 }
