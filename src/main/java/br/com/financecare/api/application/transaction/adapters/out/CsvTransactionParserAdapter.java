@@ -47,6 +47,7 @@ public class CsvTransactionParserAdapter implements ParseTransactionPortOut {
                 .withSeparator(';')
                 .withIgnoreEmptyLine(true)
                 .withIgnoreLeadingWhiteSpace(true)
+                .withThrowExceptions(false)
                 .build();
     }
 
