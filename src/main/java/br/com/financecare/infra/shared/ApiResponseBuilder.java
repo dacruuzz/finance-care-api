@@ -1,5 +1,8 @@
 package br.com.financecare.infra.shared;
 
+import br.com.financecare.api.domain.exceptions.BusinessException;
+import br.com.financecare.api.domain.exceptions.ConflictException;
+import br.com.financecare.api.domain.exceptions.NotFoundException;
 import br.com.financecare.infra.shared.pagination.PageDTO;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -132,7 +135,7 @@ public class ApiResponseBuilder {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
     }
 
-    public ResponseEntity<?> buildBusinessError(Exception exception) {
+    public ResponseEntity<?> buildBusinessError(BusinessException exception) {
         Map<String, Object> response = new LinkedHashMap<>();
 
         response.put("message", exception.getMessage());
@@ -151,7 +154,7 @@ public class ApiResponseBuilder {
 
     // 404 Not Found
 
-    public ResponseEntity<?> buildNotFoundError(Exception exception) {
+    public ResponseEntity<?> buildNotFoundError(NotFoundException exception) {
         Map<String, Object> response = new LinkedHashMap<>();
 
         response.put("message", exception.getMessage());
@@ -161,7 +164,7 @@ public class ApiResponseBuilder {
 
     // 409 Conflict
 
-    public ResponseEntity<?> buildConflictError(Exception exception) {
+    public ResponseEntity<?> buildConflictError(ConflictException exception) {
         Map<String, Object> response = new LinkedHashMap<>();
 
         response.put("message", exception.getMessage());
