@@ -29,8 +29,12 @@ public class CsvTransactionParserAdapter implements ParseTransactionPortOut {
             strategy.setType(TransactionCsvRepresentation.class);
 
             CsvToBean<TransactionCsvRepresentation> csvToBean = buildCsvToBean(reader, strategy);
+            List<TransactionCsvRepresentation> rows = csvToBean.parse();
 
-            return buildTransactionList(csvToBean);
+            validate(csvToBean, rows);
+
+            return rows.stream().map(toTransaction()).toList();
+
         } catch (IOException e) {
             throw new UncheckedIOException("File read failed", e);
         } catch (InvalidCsvException e) {
@@ -59,13 +63,6 @@ public class CsvTransactionParserAdapter implements ParseTransactionPortOut {
                 .amount(csvLine.getAmount())
                 .source(csvLine.getSource())
                 .build();
-    }
-
-    private List<Transaction> buildTransactionList(CsvToBean<TransactionCsvRepresentation> csvToBean) {
-        return csvToBean.parse()
-                .stream()
-                .map(toTransaction())
-                .toList();
     }
 
     private void validate(CsvToBean<TransactionCsvRepresentation> csvToBean,
