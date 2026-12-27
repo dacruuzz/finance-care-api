@@ -29,7 +29,7 @@ public class TransactionController {
     ) throws IOException {
         log.info("Starting upload file process");
 
-        var size = uploadTransactionPortIn.upload(file);
+        var size     = uploadTransactionPortIn.upload(file.getInputStream());
         var response = "Transactions file uploaded successfully! " + size + " lines recorded";
 
         log.info("Transactions uploaded | size: {}", size);
