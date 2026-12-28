@@ -2,6 +2,7 @@ package br.com.financecare.infra.shared;
 
 import br.com.financecare.api.domain.exceptions.BusinessException;
 import br.com.financecare.api.domain.exceptions.ConflictException;
+import br.com.financecare.api.domain.exceptions.InvalidCsvException;
 import br.com.financecare.api.domain.exceptions.NotFoundException;
 import br.com.financecare.infra.shared.pagination.PageDTO;
 import org.springframework.http.HttpStatus;
@@ -112,25 +113,31 @@ public class ApiResponseBuilder {
 
     // 400 Bad Request
 
-    public ResponseEntity<?> buildError(Exception exception) {
+    public ResponseEntity<?> buildValidationError(MethodArgumentNotValidException exception) {
         Map<String, Object> response = new LinkedHashMap<>();
 
-        if (exception instanceof MethodArgumentNotValidException e) {
-            List<Map<String, String>> errors = e.getBindingResult()
-                    .getFieldErrors()
-                    .stream()
-                    .map(error -> {
-                        Map<String, String> field = new HashMap<>();
-                        field.put("field", error.getField());
-                        field.put("message", error.getDefaultMessage());
+        List<Map<String, String>> errors = exception.getBindingResult()
+                .getFieldErrors()
+                .stream()
+                .map(error -> {
+                    Map<String, String> field = new HashMap<>();
+                    field.put("field", error.getField());
+                    field.put("message", error.getDefaultMessage());
 
-                        return field;
-                    })
-                    .toList();
+                    return field;
+                })
+                .toList();
 
-            response.put("message", "Validation error");
-            response.put("errors", errors);
-        }
+        response.put("message", "Validation error");
+        response.put("errors", errors);
+
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+    }
+
+    public ResponseEntity<?> buildInvalidCsvError(InvalidCsvException exception) {
+        Map<String, Object> response = new LinkedHashMap<>();
+
+        response.put("message", exception.getMessage());
 
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
     }
