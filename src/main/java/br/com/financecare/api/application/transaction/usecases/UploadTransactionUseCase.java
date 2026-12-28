@@ -4,7 +4,6 @@ import br.com.financecare.api.application.transaction.ports.in.UploadTransaction
 import br.com.financecare.api.application.transaction.ports.out.SaveTransactionPortOut;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.io.InputStream;
