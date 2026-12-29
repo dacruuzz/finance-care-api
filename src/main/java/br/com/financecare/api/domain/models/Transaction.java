@@ -1,5 +1,6 @@
 package br.com.financecare.api.domain.models;
 
+import br.com.financecare.infra.shared.models.BaseModel;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -23,12 +24,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @Entity
 @Table(name = "TB_TRANSACTION")
-public class Transaction {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
-    @Column(name = "UUID")
-    private UUID uuid;
+public class Transaction extends BaseModel {
 
     @Column(name = "POSTING_DATE")
     private LocalDate postingDate;
