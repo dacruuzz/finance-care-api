@@ -1,10 +1,10 @@
 package br.com.financecare.api.application.transaction.ports.out;
 
-import org.springframework.web.multipart.MultipartFile;
+import br.com.financecare.api.domain.models.Transaction;
 
-import java.io.IOException;
 import java.io.InputStream;
+import java.util.List;
 
 public interface SaveTransactionPortOut {
-    Integer save(InputStream file) throws IOException;
+    Integer saveAll(InputStream file, List<Transaction> transactions);
 }
