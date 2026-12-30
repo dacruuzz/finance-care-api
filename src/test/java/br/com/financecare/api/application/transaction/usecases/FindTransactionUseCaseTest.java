@@ -27,11 +27,11 @@ import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 class FindTransactionUseCaseTest {
 
-    @Mock TransactionMapper mapper;
-    @Mock FindTransactionPortOut findTransactionPortOut;
+    @Mock private TransactionMapper mapper;
+    @Mock private FindTransactionPortOut findTransactionPortOut;
 
     @InjectMocks
-    FindTransactionUseCase useCase;
+    private FindTransactionUseCase useCase;
 
     private UUID uuid;
     private Transaction transaction;
