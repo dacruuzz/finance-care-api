@@ -16,7 +16,7 @@ public class SaveTransactionAdapter implements SaveTransactionPortOut {
     private final TransactionJpaRepository repository;
 
     @Override
-    public Integer saveAll(InputStream file, List<Transaction> transactions) {
+    public Integer saveAll(List<Transaction> transactions) {
         repository.saveAll(transactions);
         return transactions.size();
     }

@@ -20,6 +20,6 @@ public class UploadTransactionUseCase implements UploadTransactionPortIn {
     @Override
     public Integer upload(InputStream file) {
         List<Transaction> transactions = parseTransactionPortOut.parse(file);
-        return saveTransactionPortOut.saveAll(file, transactions);
+        return saveTransactionPortOut.saveAll(transactions);
     }
 }

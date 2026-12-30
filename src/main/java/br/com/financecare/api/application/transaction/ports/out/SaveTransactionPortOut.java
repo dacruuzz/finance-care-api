@@ -6,5 +6,5 @@ import java.io.InputStream;
 import java.util.List;
 
 public interface SaveTransactionPortOut {
-    Integer saveAll(InputStream file, List<Transaction> transactions);
+    Integer saveAll(List<Transaction> transactions);
 }
